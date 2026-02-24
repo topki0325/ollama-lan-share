@@ -3,9 +3,9 @@ name = "ollama-lan-share"
 version = "0.1.0"
 edition = "2021"
 description = "LAN sharing for Ollama AI models with GUI"
-authors = ["Your Name <259901434@qq.com>"]
+authors = ["topki0325 <259901434@qq.com>"]
 license = "MIT"
-repository = "https://github.com/yourusername/ollama-lan-share"
+repository = "https://github.com/topki0325/ollama-lan-share"
 keywords = ["ollama", "lan", "ai", "sharing", "gui"]
 categories = ["command-line-utilities", "gui"]
 
