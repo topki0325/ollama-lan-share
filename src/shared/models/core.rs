@@ -1,7 +1,6 @@
 //! Core types needed for ollama-lan-share
 
 use serde::{Deserialize, Serialize};
-use chrono::{DateTime, Utc};
 
 // ─── Client Mode ─────────────────────────────────────────────────────────────
 
@@ -13,6 +12,7 @@ pub enum ClientMode {
 
 // ─── Error ───────────────────────────────────────────────────────────────────
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, thiserror::Error)]
 pub enum VgaError {
     #[error("Resource limit: {0}")]
@@ -27,6 +27,7 @@ pub enum VgaError {
 
 // ─── Context Manager (simplified) ────────────────────────────────────────────
 
+#[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct ContextManager {
     pub memory_slots: std::collections::HashMap<String, String>,
@@ -35,6 +36,7 @@ pub struct ContextManager {
 
 // ─── Agent Trait (simplified) ────────────────────────────────────────────────
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TaskSpec {
     pub language: String,
@@ -42,12 +44,14 @@ pub struct TaskSpec {
     pub context_range: String,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct TaskOutput {
     pub content: String,
     pub metadata: std::collections::HashMap<String, String>,
 }
 
+#[allow(dead_code)]
 #[async_trait::async_trait]
 pub trait AgentTrait {
     async fn execute_instruction(&self, instr: String) -> Result<TaskOutput, VgaError>;
@@ -55,6 +59,7 @@ pub trait AgentTrait {
     fn get_metrics(&self) -> PerfMetrics;
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PerfMetrics {
     pub cpu_usage: f64,
