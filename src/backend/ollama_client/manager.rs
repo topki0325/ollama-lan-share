@@ -19,6 +19,7 @@ impl OllamaManager {
         }
     }
 
+    #[allow(dead_code)]
     pub async fn check_connection(&self) -> OllamaConnectionStatus {
         self.client.read().await.check_connection().await
     }
@@ -27,10 +28,12 @@ impl OllamaManager {
         self.client.read().await.list_models().await
     }
 
+    #[allow(dead_code)]
     pub async fn show_model_info(&self, model_name: &str) -> Result<OllamaModelInfo, String> {
         self.client.read().await.show_model_info(model_name).await
     }
 
+    #[allow(dead_code)]
     pub async fn pull_model(&self, model_name: &str) -> Result<String, String> {
         let result = self.client.read().await.pull_model(model_name).await;
         if result.is_ok() {
@@ -39,10 +42,12 @@ impl OllamaManager {
         result
     }
 
+    #[allow(dead_code)]
     pub async fn delete_model(&self, model_name: &str) -> Result<String, String> {
         self.client.read().await.delete_model(model_name).await
     }
 
+    #[allow(dead_code)]
     pub async fn chat(&self, request: ChatRequest) -> Result<ChatResponse, String> {
         let model = request.model.clone();
         let response = self.client.read().await.chat(request).await?;
@@ -63,10 +68,12 @@ impl OllamaManager {
         Ok(response)
     }
 
+    #[allow(dead_code)]
     pub async fn chat_simple(&self, model: &str, prompt: &str) -> Result<String, String> {
         self.client.read().await.chat_simple(model, prompt).await
     }
 
+    #[allow(dead_code)]
     pub async fn generate(&self, request: GenerateRequest) -> Result<GenerateResponse, String> {
         let model = request.model.clone();
         let response = self.client.read().await.generate(request).await?;
@@ -87,22 +94,27 @@ impl OllamaManager {
         Ok(response)
     }
 
+    #[allow(dead_code)]
     pub async fn generate_simple(&self, model: &str, prompt: &str) -> Result<String, String> {
         self.client.read().await.generate_simple(model, prompt).await
     }
 
+    #[allow(dead_code)]
     pub async fn embed(&self, model: &str, input: &str) -> Result<Vec<f32>, String> {
         self.client.read().await.embed(model, input).await
     }
 
+    #[allow(dead_code)]
     pub async fn get_version(&self) -> Result<String, String> {
         self.client.read().await.get_version().await
     }
 
+    #[allow(dead_code)]
     pub async fn get_usage_stats(&self) -> OllamaUsageStats {
         self.usage_stats.read().await.clone()
     }
 
+    #[allow(dead_code)]
     pub async fn reset_usage_stats(&self) {
         *self.usage_stats.write().await = OllamaUsageStats::default();
     }

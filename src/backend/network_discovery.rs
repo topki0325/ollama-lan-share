@@ -47,10 +47,12 @@ pub struct NetworkDiscovery {
     discovered_peers: Arc<RwLock<HashMap<String, PeerInfo>>>,
     debug: Arc<RwLock<DiscoveryDebugStats>>,
     last_received_at: Arc<RwLock<Option<Instant>>>,
+    #[allow(dead_code)]
     last_empty_log: Arc<RwLock<Instant>>,
 }
 
 #[derive(Clone, Debug)]
+#[allow(dead_code)]
 struct PeerInfo {
     status: PeerStatus,
     last_seen: Instant,
@@ -146,6 +148,7 @@ impl NetworkDiscovery {
         d
     }
 
+    #[allow(dead_code)]
     pub fn local_node_id(&self) -> &str {
         &self.node_id
     }
@@ -164,6 +167,7 @@ impl NetworkDiscovery {
 
     /// Set an optional shared key used to authenticate discovery packets.
     /// When set, incoming packets without a valid MAC are ignored.
+    #[allow(dead_code)]
     pub async fn set_auth_key(&self, key: Option<String>) {
         let v = key
             .map(|s| s.trim().to_string())
@@ -172,6 +176,7 @@ impl NetworkDiscovery {
         *self.auth_key.write().await = v;
     }
 
+    #[allow(dead_code)]
     pub async fn clear_discovered_peers(&self) {
         self.discovered_peers.write().await.clear();
     }
@@ -215,6 +220,7 @@ impl NetworkDiscovery {
         });
     }
 
+    #[allow(dead_code)]
     pub async fn discover_peers(&self) -> Result<Vec<PeerStatus>, VgaError> {
         let peers = self.discovered_peers.read().await;
         let out: Vec<PeerStatus> = peers

@@ -26,6 +26,7 @@ pub struct OllamaModelsResponse {
     pub models: Vec<OllamaModel>,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct OllamaModelInfo {
     pub license: String,
@@ -35,6 +36,7 @@ pub struct OllamaModelInfo {
     pub details: ModelDetails,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ChatMessage {
     pub role: String,
@@ -43,6 +45,7 @@ pub struct ChatMessage {
     pub images: Option<Vec<String>>,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ChatRequest {
     pub model: String,
@@ -73,6 +76,7 @@ pub struct ChatOptions {
     pub stop: Option<Vec<String>>,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ChatResponse {
     pub model: String,
@@ -93,6 +97,7 @@ pub struct ChatResponse {
     pub eval_duration: Option<u64>,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GenerateRequest {
     pub model: String,
@@ -105,6 +110,7 @@ pub struct GenerateRequest {
     pub options: Option<ChatOptions>,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GenerateResponse {
     pub model: String,
@@ -127,6 +133,7 @@ pub struct GenerateResponse {
     pub eval_duration: Option<u64>,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PullRequest {
     pub name: String,
@@ -134,22 +141,26 @@ pub struct PullRequest {
     pub stream: Option<bool>,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DeleteRequest {
     pub name: String,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct EmbedRequest {
     pub model: String,
     pub input: String,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct EmbedResponse {
     pub embedding: Vec<f32>,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct VersionResponse {
     pub version: String,

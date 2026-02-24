@@ -7,7 +7,3 @@
 pub mod types;
 pub mod client;
 pub mod manager;
-
-pub use types::*;
-pub use client::OllamaClient;
-pub use manager::OllamaManager;

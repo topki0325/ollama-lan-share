@@ -1,6 +1,6 @@
 [package]
 name = "ollama-lan-share"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "LAN sharing for Ollama AI models with GUI"
 authors = ["topki0325 <259901434@qq.com>"]

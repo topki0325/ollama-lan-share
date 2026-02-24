@@ -29,7 +29,7 @@ Ollama LAN Share is a GUI application for securely sharing Ollama AI models over
 ### Installation
 
 ```bash
-git clone https://github.com/yourusername/ollama-lan-share.git
+git clone https://github.com/topki0325/ollama-lan-share.git
 cd ollama-lan-share
 cargo build --release
 ```
@@ -105,7 +105,7 @@ MIT License
 ## 📞 Contact
 
 - Email: 259901434@qq.com
-- GitHub: [https://github.com/yourusername/ollama-lan-share](https://github.com/yourusername/ollama-lan-share)
+- GitHub: [https://github.com/topki0325/ollama-lan-share](https://github.com/topki0325/ollama-lan-share)
 
 ---
 
@@ -141,7 +141,7 @@ Ollama LAN Share 是一个用于在局域网内安全共享 Ollama AI 模型的 
 ### 安装
 
 ```bash
-git clone https://github.com/yourusername/ollama-lan-share.git
+git clone https://github.com/topki0325/ollama-lan-share.git
 cd ollama-lan-share
 cargo build --release
 ```
@@ -217,5 +217,5 @@ MIT License
 ## 📞 联系
 
 - 邮箱: 259901434@qq.com
-- GitHub: [https://github.com/yourusername/ollama-lan-share](https://github.com/yourusername/ollama-lan-share)</content>
+- GitHub: [https://github.com/topki0325/ollama-lan-share](https://github.com/topki0325/ollama-lan-share)
 <parameter name="filePath">d:\文档\vga-swarm\crates\ollama-lan-share\README.md

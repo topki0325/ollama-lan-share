@@ -9,7 +9,8 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use uuid::Uuid;
-use ollama_lan_share::backend::{NetworkDiscovery, OllamaManager, OllamaModel};
+use ollama_lan_share::backend::{NetworkDiscovery, OllamaManager};
+use ollama_lan_share::backend::ollama_client::types::OllamaModel;
 use ollama_lan_share::shared::models::{PeerStatus, VgaError};
 
 const PROXY_PORT: u16 = 11435;
@@ -158,6 +159,7 @@ struct ChatJob {
     key: String,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone)]
 struct ChatResult {
     job_id: u64,
@@ -1112,6 +1114,7 @@ fn peer_ip_from_status(status: &PeerStatus) -> Option<IpAddr> {
     status.address.parse::<SocketAddr>().ok().map(|sa: SocketAddr| sa.ip())
 }
 
+#[allow(dead_code)]
 fn ollama_base_url_for_peer(status: &PeerStatus) -> Option<String> {
     let ip = peer_ip_from_status(status)?;
     Some(match ip {
